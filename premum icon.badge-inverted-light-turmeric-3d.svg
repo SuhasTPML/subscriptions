@@ -1,7 +1,7 @@
 <svg width="48" height="47" viewBox="0 0 48 47" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="48" height="47" fill="#FFFFFF"/>
 <g>
-<rect x="8" y="8" width="32" height="31" rx="6" fill="url(#badge_fill_3d)" stroke="#A96300" stroke-width="0.8" shape-rendering="crispEdges" filter="url(#badge_shadow)"/>
+<rect x="8" y="8" width="32" height="31" rx="6" fill="url(#badge_fill_3d)" stroke="#A96300" stroke-width="0.8" filter="url(#badge_shadow)"/>
 <rect x="8" y="8" width="32" height="31" rx="6" fill="url(#badge_relief_3d)"/>
 <g id="nandi-shape" filter="url(#nandi_outline)">
 <path transform="translate(24 23.5) scale(1.15) translate(-24 -23.5)" d="M34.9707 29.1022C34.9488 28.9051 34.9415 28.8686 34.8904 28.8686C34.8758 28.8686 34.8612 28.8686 34.8539 28.8832C34.8393 28.8978 34.832 28.9197 34.832 28.9489C34.7225 29.3868 34.5254 29.5912 34.5254 29.5912C34.1824 30.0584 33.6276 30.3357 33.0437 30.3357H14.9416C14.2336 30.3357 13.5766 29.9197 13.2701 29.2774C13.2409 29.2117 13.1606 29.0219 13.1533 28.9343C13.1533 28.9124 13.1533 28.854 13.0949 28.854C13.0365 28.854 13.0292 28.8905 13.0146 29.0876C13.0073 29.1971 13 29.3139 13 29.3795C13 30.4525 13.8759 31.3284 14.9489 31.3284H33.051C34.124 31.3284 34.9999 30.4525 34.9999 29.3795C34.9999 29.3066 34.9853 29.1825 34.978 29.0876" fill="#FFFFFF"/>
