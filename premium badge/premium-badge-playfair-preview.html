@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --card: #ffffff;
+      --bg: #fff8e8;
+      --card: #fffdf3;
       --line: #ececec;
       --text: #221d16;
       --muted: #746a5a;
@@ -95,7 +95,7 @@
       border-radius: 10px;
       padding: 12px;
       margin: 0 0 14px;
-      background: #fff;
+      background: var(--card);
     }
     .control-grid {
       display: grid;
@@ -123,11 +123,13 @@
       margin: 0;
     }
     .story-card {
-      background: #fff;
+      background: var(--card);
+      border: 1px solid #cfcfcf;
+      border-radius: 0;
+      overflow: hidden;
     }
     .story-hero {
       height: 315px;
-      border: 1px solid #d8d8d8;
       position: relative;
       overflow: hidden;
       background: #d8d8d8;
@@ -155,12 +157,12 @@
       letter-spacing: 0.1px;
     }
     .story-body {
-      padding-top: 12px;
+      padding: 14px;
     }
     .story-section {
       margin: 10px 0 0;
       font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1;
       color: #0d7e9e;
       font-weight: 700;
@@ -168,31 +170,33 @@
     .story-headline {
       margin: 0;
       font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.23;
       font-weight: 700;
       color: #22252a;
       letter-spacing: 0.1px;
     }
     .story-headline .badge-inline {
-      width: 36.9px;
-      height: 36px;
-      margin-right: 4px;
-      margin-top: 1px;
-      vertical-align: text-top;
+      width: auto;
+      height: 1.4em;
+      margin-right: 0.14em;
+      margin-top: 0;
+      vertical-align: text-bottom;
     }
     .story-meta-line {
       margin-top: 10px;
       display: flex;
       justify-content: space-between;
       color: #8a8a8a;
-      font-size: 14px;
+      font-size: 13px;
       font-family: "Roboto Slab", Georgia, serif;
+      gap: 10px;
     }
     .story-meta-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
     .story-meta-icon {
       width: 13px;
