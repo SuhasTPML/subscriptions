@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Badge Comparison</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #667085;
+      --line: #d9dde5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(180deg, #fafbfc 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px dashed #e4e7ec;
+      min-height: 100px;
+      margin-bottom: 10px;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Premium Badge Comparison</h1>
+  <p>Inverted badge set for premium article usage.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Inverted Dark (Base)</div>
+      <div class="preview"><img src="premum icon.badge-inverted-dark.svg" alt="Inverted Dark base badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-dark.svg<br/>Detail contrast: 8.50</div>
+    </div>
+    <div class="card">
+      <div class="label">Dark Obsidian</div>
+      <div class="preview"><img src="premum icon.badge-inverted-dark-obsidian.svg" alt="Dark Obsidian badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-dark-obsidian.svg</div>
+    </div>
+    <div class="card">
+      <div class="label">Dark Royal</div>
+      <div class="preview"><img src="premum icon.badge-inverted-dark-royal.svg" alt="Dark Royal badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-dark-royal.svg</div>
+    </div>
+    <div class="card">
+      <div class="label">Dark Bronze</div>
+      <div class="preview"><img src="premum icon.badge-inverted-dark-bronze.svg" alt="Dark Bronze badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-dark-bronze.svg</div>
+    </div>
+    <div class="card">
+      <div class="label">Dark High Contrast</div>
+      <div class="preview"><img src="premum icon.badge-inverted-dark-contrast.svg" alt="Dark High Contrast badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-dark-contrast.svg</div>
+    </div>
+    <div class="card">
+      <div class="label">Inverted Light</div>
+      <div class="preview"><img src="premum icon.badge-inverted-light.svg" alt="Inverted Light badge" /></div>
+      <div class="meta">File: premum icon.badge-inverted-light.svg</div>
+    </div>
+  </div>
+</body>
+</html>
