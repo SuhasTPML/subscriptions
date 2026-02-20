@@ -81,11 +81,228 @@
       width: 36.9px;
       height: 36px;
     }
+    .story-mock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1160px;
+      margin: 0 0 26px;
+    }
+    .mock-controls {
+      max-width: 1160px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 0 0 14px;
+      background: #fff;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .control-group label {
+      display: block;
+      margin: 0 0 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .control-group select {
+      width: 100%;
+      border: 1px solid #d9d9d9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      color: #27231d;
+      background: #fff;
+    }
+    .story-mock {
+      max-width: none;
+      margin: 0;
+    }
+    .story-card {
+      background: #fff;
+    }
+    .story-hero {
+      height: 315px;
+      border: 1px solid #d8d8d8;
+      position: relative;
+      overflow: hidden;
+      background: #d8d8d8;
+    }
+    .story-hero-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) contrast(1.04);
+    }
+    .story-hero-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+      padding: 7px 12px;
+      border-radius: 0;
+      background: #f2c300;
+      color: #111111;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+    }
+    .story-body {
+      padding-top: 12px;
+    }
+    .story-section {
+      margin: 10px 0 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1;
+      color: #0d7e9e;
+      font-weight: 700;
+    }
+    .story-headline {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1.23;
+      font-weight: 700;
+      color: #22252a;
+      letter-spacing: 0.1px;
+    }
+    .story-headline .badge-inline {
+      width: 36.9px;
+      height: 36px;
+      margin-right: 4px;
+      margin-top: 1px;
+      vertical-align: text-top;
+    }
+    .story-meta-line {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      color: #8a8a8a;
+      font-size: 14px;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .story-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .story-meta-icon {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+      .story-mock-grid {
+        grid-template-columns: 1fr;
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-hero {
+        height: 265px;
+      }
+      .story-section {
+        font-size: 15px;
+      }
+      .story-headline {
+        font-size: 22px;
+      }
+      .story-meta-line {
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
 <body>
   <h1>Playfair Display Pairing</h1>
   <p class="sub">Full white background. Long headline kept right next to the badge.</p>
+
+  <div class="mock-controls">
+    <div class="control-grid">
+      <div class="control-group">
+        <label for="leftBadgeSelect">Left Mockup Badge Style</label>
+        <select id="leftBadgeSelect" aria-label="Select badge style for left mockup"></select>
+      </div>
+      <div class="control-group">
+        <label for="rightBadgeSelect">Right Mockup Badge Style</label>
+        <select id="rightBadgeSelect" aria-label="Select badge style for right mockup"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-mock-grid">
+    <section class="story-mock">
+      <article class="story-card">
+        <div class="story-hero">
+          <img class="story-hero-img" src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+        </div>
+        <div class="story-body">
+          <h2 class="story-headline"><img id="leftStoryBadge" class="badge-inline square" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Now Uber asks its drivers to ensure rear seatbelts in their cars work</h2>
+          <p class="story-section">World</p>
+          <div class="story-meta-line">
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              23 hours ago
+            </span>
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="story-mock">
+      <article class="story-card">
+        <div class="story-hero">
+          <span class="story-hero-tag">World</span>
+          <img class="story-hero-img" src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+        </div>
+        <div class="story-body">
+          <h2 class="story-headline"><img id="rightStoryBadge" class="badge-inline square" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Now Uber asks its drivers to ensure rear seatbelts in their cars work</h2>
+          <div class="story-meta-line">
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              23 hours ago
+            </span>
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
 
   <div class="list">
     <div class="row">
@@ -128,5 +345,56 @@
       <div class="meta">Light + Espresso Nandi 3D</div>
     </div>
   </div>
+  <script>
+    (function () {
+      const badgeOptions = [
+        { label: "Bright Turmeric 3D", src: "premum icon.badge-inverted-light-turmeric-3d.svg", alt: "Inverted bright turmeric 3D badge" },
+        { label: "Bright Turmeric", src: "premum icon.badge-inverted-light-turmeric.svg", alt: "Inverted bright turmeric badge" },
+        { label: "Obsidian 3D", src: "premum icon.badge-inverted-dark-obsidian-3d.svg", alt: "Inverted dark obsidian 3D badge" },
+        { label: "High Contrast 3D", src: "premum icon.badge-inverted-dark-contrast-3d.svg", alt: "Inverted dark contrast 3D badge" },
+        { label: "Obsidian", src: "premum icon.badge-inverted-dark-obsidian.svg", alt: "Inverted dark obsidian badge" },
+        { label: "High Contrast", src: "premum icon.badge-inverted-dark-contrast.svg", alt: "Inverted dark contrast badge" },
+        { label: "Light + Charcoal", src: "premum icon.badge-inverted-light-charcoal.svg", alt: "Inverted light charcoal badge" },
+        { label: "Light + Espresso", src: "premum icon.badge-inverted-light-espresso.svg", alt: "Inverted light espresso badge" },
+        { label: "Light + Charcoal 3D", src: "premum icon.badge-inverted-light-charcoal-3d.svg", alt: "Inverted light charcoal 3D badge" },
+        { label: "Light + Espresso 3D", src: "premum icon.badge-inverted-light-espresso-3d.svg", alt: "Inverted light espresso 3D badge" }
+      ];
+
+      const leftSelect = document.getElementById("leftBadgeSelect");
+      const rightSelect = document.getElementById("rightBadgeSelect");
+      const leftImg = document.getElementById("leftStoryBadge");
+      const rightImg = document.getElementById("rightStoryBadge");
+
+      function buildOptions(selectEl, selectedSrc) {
+        badgeOptions.forEach((option) => {
+          const opt = document.createElement("option");
+          opt.value = option.src;
+          opt.textContent = option.label;
+          if (option.src === selectedSrc) {
+            opt.selected = true;
+          }
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function applySelection(imgEl, selectedSrc) {
+        const selected = badgeOptions.find((option) => option.src === selectedSrc);
+        if (!selected) return;
+        imgEl.src = selected.src;
+        imgEl.alt = selected.alt;
+      }
+
+      buildOptions(leftSelect, leftImg.getAttribute("src"));
+      buildOptions(rightSelect, rightImg.getAttribute("src"));
+
+      leftSelect.addEventListener("change", function (event) {
+        applySelection(leftImg, event.target.value);
+      });
+
+      rightSelect.addEventListener("change", function (event) {
+        applySelection(rightImg, event.target.value);
+      });
+    })();
+  </script>
 </body>
 </html>
