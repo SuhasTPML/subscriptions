@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium Badge Mockups Only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto+Slab:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8e8;
+      --card: #fffdf3;
+      --line: #e9e9e9;
+      --text: #22252a;
+      --muted: #8a8a8a;
+      --section: #0d7e9e;
+      --section-on-image-bg: #f2c300;
+      --section-on-image-text: #111111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .controls {
+      max-width: 1240px;
+      margin: 0 auto 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--card);
+    }
+    .control-group label {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: #6f6658;
+      font-weight: 600;
+    }
+    .control-group select {
+      width: 100%;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      background: #fff;
+      color: #27231d;
+    }
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .left-rail {
+      min-width: 0;
+    }
+    .right-rail {
+      min-width: 0;
+    }
+    .rail-card {
+      border: 1px solid #cfcfcf;
+      border-radius: 0;
+      background: var(--card);
+      padding: 14px;
+      margin-bottom: 8px;
+    }
+    .rail-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2a251e;
+    }
+    .rail-item {
+      margin: 0;
+      padding: 7px 0;
+      border-top: 1px solid #f0f0f0;
+      font-size: 13px;
+      color: #51483c;
+      line-height: 1.35;
+    }
+    .rail-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .featured-story {
+      border: 1px solid #cfcfcf;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 290px;
+    }
+    .story-hero {
+      position: relative;
+      overflow: hidden;
+      background: #ddd;
+    }
+    .story-hero img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.04);
+    }
+    .story-hero-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      background: var(--section-on-image-bg);
+      color: var(--section-on-image-text);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 7px 10px;
+      border-radius: 0;
+      display: none;
+    }
+    .story-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .story-headline {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.23;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      color: var(--text);
+    }
+    .badge-inline {
+      width: auto;
+      height: 1.4em;
+      display: inline-block;
+      vertical-align: text-bottom;
+      margin-right: 0.14em;
+      margin-top: 0;
+    }
+    .story-section {
+      margin: 10px 0 0;
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1;
+      color: var(--section);
+      font-weight: 700;
+    }
+    .story-meta {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: "Roboto Slab", Georgia, serif;
+      gap: 10px;
+      padding-top: 10px;
+    }
+    .story-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .story-meta-icon {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+    }
+    .grid-stories {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-card {
+      border: 1px solid #cfcfcf;
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .grid-card .story-hero {
+      height: 155px;
+    }
+    .grid-card .story-content {
+      padding: 11px;
+    }
+    .grid-card .story-headline {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .grid-card .story-section {
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    body.section-on-image .story-hero-tag {
+      display: inline-block;
+    }
+    body.section-on-image .story-section {
+      display: none;
+    }
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .right-rail {
+        display: none;
+      }
+    }
+    @media (max-width: 760px) {
+      body {
+        padding: 14px;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .featured-story {
+        grid-template-columns: 1fr;
+      }
+      .featured-story .story-hero {
+        height: 220px;
+      }
+      .grid-stories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .story-headline {
+        font-size: 22px;
+      }
+      .grid-card .story-headline {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div class="control-group">
+      <label for="badgeSelect">Badge Style</label>
+      <select id="badgeSelect" aria-label="Select badge style"></select>
+    </div>
+    <div class="control-group">
+      <label for="sectionPositionSelect">Section Position</label>
+      <select id="sectionPositionSelect" aria-label="Select section position">
+        <option value="below">Below Headline</option>
+        <option value="image">On Image Top Left</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="left-rail">
+      <article class="featured-story">
+        <div class="story-hero">
+          <span class="story-hero-tag">World</span>
+          <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+        </div>
+        <div class="story-content">
+          <h2 class="story-headline"><img class="badge-inline premium-badge" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Now Uber asks its drivers to ensure rear seatbelts in their cars work</h2>
+          <p class="story-section">World</p>
+          <div class="story-meta">
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              23 hours ago
+            </span>
+            <span class="story-meta-item">
+              <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                <circle cx="12" cy="12" r="2.5"></circle>
+              </svg>
+              2 min read
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-stories">
+        <article class="grid-card">
+          <div class="story-hero">
+            <span class="story-hero-tag">Business</span>
+            <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+          </div>
+          <div class="story-content">
+            <h3 class="story-headline"><img class="badge-inline premium-badge" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />How premium mobility policies are reshaping city transport</h3>
+            <p class="story-section">Business</p>
+            <div class="story-meta">
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                5 hours ago
+              </span>
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+                4 min read
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid-card">
+          <div class="story-hero">
+            <span class="story-hero-tag">World</span>
+            <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+          </div>
+          <div class="story-content">
+            <h3 class="story-headline"><img class="badge-inline premium-badge" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Global fuel costs trigger new EV strategy decisions</h3>
+            <p class="story-section">World</p>
+            <div class="story-meta">
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                7 hours ago
+              </span>
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+                3 min read
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid-card">
+          <div class="story-hero">
+            <span class="story-hero-tag">Markets</span>
+            <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+          </div>
+          <div class="story-content">
+            <h3 class="story-headline"><img class="badge-inline premium-badge" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Investors bet on fleet upgrades after regulatory push</h3>
+            <p class="story-section">Markets</p>
+            <div class="story-meta">
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                8 hours ago
+              </span>
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+                5 min read
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="grid-card">
+          <div class="story-hero">
+            <span class="story-hero-tag">Technology</span>
+            <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="People in traffic near cars" />
+          </div>
+          <div class="story-content">
+            <h3 class="story-headline"><img class="badge-inline premium-badge" src="premum icon.badge-inverted-light-turmeric-3d.svg" alt="Premium badge" />Connected dashboards and safety AI enter premium fleets</h3>
+            <p class="story-section">Technology</p>
+            <div class="story-meta">
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                10 hours ago
+              </span>
+              <span class="story-meta-item">
+                <svg class="story-meta-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+                4 min read
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="right-rail" aria-label="Sidebar">
+      <div class="rail-card">
+        <h2 class="rail-title">Top Reads</h2>
+        <p class="rail-item">Policy and infrastructure trends shaping mobility in 2026.</p>
+        <p class="rail-item">Why insurance pricing is changing for urban fleet operators.</p>
+        <p class="rail-item">Premium subscriptions and retention in digital news products.</p>
+      </div>
+      <div class="rail-card">
+        <h2 class="rail-title">Editors' Picks</h2>
+        <p class="rail-item">Inside India's logistics overhaul and its global ripple effects.</p>
+        <p class="rail-item">The economics of road safety tech adoption.</p>
+        <p class="rail-item">Where premium readers spend the most time in longform stories.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const badgeOptions = [
+        { label: "Bright Turmeric 3D", src: "premum icon.badge-inverted-light-turmeric-3d.svg", alt: "Inverted bright turmeric 3D badge" },
+        { label: "Bright Turmeric", src: "premum icon.badge-inverted-light-turmeric.svg", alt: "Inverted bright turmeric badge" },
+        { label: "Obsidian 3D", src: "premum icon.badge-inverted-dark-obsidian-3d.svg", alt: "Inverted dark obsidian 3D badge" },
+        { label: "High Contrast 3D", src: "premum icon.badge-inverted-dark-contrast-3d.svg", alt: "Inverted dark contrast 3D badge" },
+        { label: "Obsidian", src: "premum icon.badge-inverted-dark-obsidian.svg", alt: "Inverted dark obsidian badge" },
+        { label: "High Contrast", src: "premum icon.badge-inverted-dark-contrast.svg", alt: "Inverted dark contrast badge" },
+        { label: "Light + Charcoal", src: "premum icon.badge-inverted-light-charcoal.svg", alt: "Inverted light charcoal badge" },
+        { label: "Light + Espresso", src: "premum icon.badge-inverted-light-espresso.svg", alt: "Inverted light espresso badge" },
+        { label: "Light + Charcoal 3D", src: "premum icon.badge-inverted-light-charcoal-3d.svg", alt: "Inverted light charcoal 3D badge" },
+        { label: "Light + Espresso 3D", src: "premum icon.badge-inverted-light-espresso-3d.svg", alt: "Inverted light espresso 3D badge" }
+      ];
+
+      const badgeSelect = document.getElementById("badgeSelect");
+      const sectionPositionSelect = document.getElementById("sectionPositionSelect");
+      const badges = document.querySelectorAll(".premium-badge");
+
+      badgeOptions.forEach(function (option, idx) {
+        const opt = document.createElement("option");
+        opt.value = option.src;
+        opt.textContent = option.label;
+        if (idx === 0) {
+          opt.selected = true;
+        }
+        badgeSelect.appendChild(opt);
+      });
+
+      function applyBadge(src) {
+        const selected = badgeOptions.find(function (option) {
+          return option.src === src;
+        });
+        if (!selected) return;
+        badges.forEach(function (img) {
+          img.src = selected.src;
+          img.alt = selected.alt;
+        });
+      }
+
+      function applySectionPosition(mode) {
+        if (mode === "image") {
+          document.body.classList.add("section-on-image");
+        } else {
+          document.body.classList.remove("section-on-image");
+        }
+      }
+
+      badgeSelect.addEventListener("change", function (event) {
+        applyBadge(event.target.value);
+      });
+
+      sectionPositionSelect.addEventListener("change", function (event) {
+        applySectionPosition(event.target.value);
+      });
+
+      applyBadge(badgeOptions[0].src);
+      applySectionPosition(sectionPositionSelect.value);
+    })();
+  </script>
+</body>
+</html>
